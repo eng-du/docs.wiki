@@ -21,7 +21,7 @@
 
 ### SQS 메시지 발행
 
-![image.png](attachment:81aa5750-d42b-4d30-9f7a-c888f53940fe:image.png)
+<img width="520" height="650" alt="image" src="https://github.com/user-attachments/assets/33b0b5f5-7290-45dc-9a19-dadf09ca1601" />
 
  클라이언트에서 파트 생성을 요청하면 백엔드 애플리케이션에서 파트 엔티티를 만들고 SQS 메시지를 발행해요. 이때 파트 엔티티가 중복 생성되는 문제를 막기 위해 쓰기 락을 사용해 이미 만들어진 파트 엔티티가 있는지 조회해요. **MySQL의 갭락**을 사용해 다른 트랜잭션에서 엔티티를 삽입하는 것을 방지할 수 있어요.
 
@@ -30,7 +30,8 @@
 
 ### SQS 메시지 수신
 
-![image.png](attachment:1df8356e-9a80-46ee-a519-1a0f89268f0f:image.png)
+<img width="560" height="850" alt="image" src="https://github.com/user-attachments/assets/4fcc1e76-df72-4d49-bf81-541e3e5280b1" />
+
 
  SQS 메시지를 수신한 워커는 락 기반으로 파트 엔티티를 다시 조회하고 조회된 Part의 상태가 PENDING 혹은 FAILED 일때 CREATING으로 변경한 뒤 LLM API를 호출해요. 이후에 LLM의 응답을 엔티티 구조에 맞게 정제하여 DB에 저장하고 모든 작업이 완료되면 잉듀의 상태를 DONE으로 변경해요. 
 
@@ -62,7 +63,8 @@ SQS를 사용하면 LLM 요청에 실패했을 때 재시도 전략을 애플리
 
 ### SQS를 사용하면 비용이 많이 들지 않나요 ?
 
-![image.png](attachment:47fab77c-1d8e-4d24-9484-9f1f3eeed9ff:image.png)
+<img width="700" height="245" alt="image" src="https://github.com/user-attachments/assets/6ab0ffe8-38c0-453a-bf6c-381a9f2b7954" />
+
 
 AWS SQS의 비용적인 측면을 고려해봤어요. 잉듀 팀은 제한된 API에서만 SQS를 사용하고 있고 메시지 백만 개당 0.4 USD로 매우 저렴해 비용적으로 무리가 없다고 생각했어요.
 
