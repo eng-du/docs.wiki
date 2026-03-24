@@ -267,8 +267,8 @@ public void save(MessageType type, Object event) {
 
 이후 개선사항으로는 메시지 발행 배치에 대해서 개선해보려고 해요. 잉듀 서비스는 트래픽이 많지 않아서 메시지 발행에 대해 크게 신경쓰지 않고 구현했어요. 하지만,트래픽이 많다면 메시지 발행 배치 전략을 잘세우는게 중요하다고 판단했고, 공부하고 배울 포인트들이 많다고 생각하고 있어요.
 
-### 참고자료
-## 📚 References
+
+### 📚 References
 
 - [AWS Prescriptive Guidance - Transactional Outbox 패턴의 개념과 아키텍처를 공식적으로 설명한 문서 ](https://docs.aws.amazon.com/ko_kr/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html)
 
